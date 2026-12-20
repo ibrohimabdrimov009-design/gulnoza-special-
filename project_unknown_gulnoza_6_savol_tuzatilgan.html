@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROJECT: UNKNOWN — Gulnoza</title>
+<style>
+:root{--bg:#090711;--ink:#f8efff;--muted:#c0b2cf;--pink:#ff70b5;--violet:#a77aff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,Arial;background:#090711;overflow-x:hidden}
+body.detective{background:radial-gradient(ellipse at 50% 0,#35204c 0,#100c1b 48%,#07060c 100%)}
+body.romantic{background:radial-gradient(ellipse at 50% 0,#8c315e 0,#3c1739 45%,#140c20 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:linear-gradient(transparent 96%,#ffffff12 97%),linear-gradient(90deg,transparent 96%,#ffffff12 97%);background-size:42px 42px;mask-image:linear-gradient(#000,transparent)}
+.particles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}.particle{position:absolute;bottom:-30px;color:#cba3ff;animation:rise linear infinite;opacity:.65}@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+body.romantic .particle{color:#ff9bc8}body.romantic:after{content:"✦ · ✧ ✦ · ✧ ✦";position:fixed;top:12%;left:0;right:0;text-align:center;font-size:30px;letter-spacing:13px;color:#ffe0f0;text-shadow:0 0 20px #ff8cc5;pointer-events:none;animation:twinkle 2s infinite alternate}@keyframes twinkle{to{opacity:.3;transform:scale(1.05)}}.laser-card{background:linear-gradient(145deg,#182b3b,#24152f);border:1px solid #6de7e0;box-shadow:0 0 18px #41d5d044}.photo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid #8e6ba5}
+.wrap{position:relative;z-index:1;width:min(760px,calc(100% - 24px));margin:24px auto;background:#100d1bd9;border:1px solid #634777;border-radius:26px;padding:clamp(17px,4vw,30px);box-shadow:0 25px 90px #0009;backdrop-filter:blur(12px)}
+body.romantic .wrap{background:#281329d9;border-color:#b65d8d}
+.brand{text-align:center;letter-spacing:4px;font-size:11px;color:#d2a9ef}.hero{text-align:center;font:clamp(30px,7vw,48px) Georgia,serif;margin:17px 0 4px;text-shadow:0 0 25px #bd76ff}.sub{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px}
+hr{border:0;border-top:1px solid #624b70;margin:22px 0}.screen{display:none}.screen.active{display:block;animation:appear .5s ease}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.panel{background:linear-gradient(145deg,#2a2038dd,#171321ee);border:1px solid #5d476f;border-radius:20px;padding:22px;margin-top:18px}
+body.romantic .panel{background:linear-gradient(145deg,#5b294ddd,#29172fee);border-color:#b65d8d}
+.center{text-align:center}.muted{color:var(--muted);line-height:1.65}.bigicon{font-size:55px;text-align:center;filter:drop-shadow(0 0 18px #b87aff);animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px) rotate(3deg)}}
+button{border:0;border-radius:13px;padding:14px 17px;background:linear-gradient(105deg,#9259db,#e64d9a);color:#fff;font-weight:750;cursor:pointer;box-shadow:0 8px 22px #0004;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.12)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.primary{width:100%;margin-top:13px}.ghost{background:#2c2138;border:1px solid #76578c}.music{position:fixed;z-index:5;right:12px;top:12px;border:1px solid #9872ac;border-radius:30px;background:#171020eF;padding:10px 13px;font-size:12px}
+.tag{display:inline-block;border:1px solid #9669b4;color:#e4caff;border-radius:30px;padding:6px 11px;font-size:11px;letter-spacing:1px}.progress{height:7px;background:#3b2b49;border-radius:10px;overflow:hidden;margin:15px 0}.bar{height:100%;background:linear-gradient(90deg,#a77aff,#ff70b5);transition:width .3s}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px;perspective:900px}.opt{animation:cardIn .48s cubic-bezier(.2,.8,.2,1) both;transform-origin:center;position:relative;overflow:hidden}.opt:before{content:'';position:absolute;inset:-60% auto -60% -45%;width:35%;background:linear-gradient(90deg,transparent,#ffffff35,transparent);transform:rotate(25deg);transition:left .45s}.opt:hover:before{left:120%}@keyframes cardIn{from{opacity:0;transform:translateY(18px) rotateX(-18deg) scale(.94)}to{opacity:1;transform:none}}.opt.escape{transform:scale(.35) rotate(18deg);opacity:.2;pointer-events:none;transition:transform .55s,opacity .55s}.opt.ready{animation:readyPulse .8s infinite alternate;border-color:#fff18a;box-shadow:0 0 22px #ffc65b88}@keyframes readyPulse{to{filter:brightness(1.35);transform:scale(1.04)}}.question-enter{animation:questionFlip .65s cubic-bezier(.2,.8,.2,1)}@keyframes questionFlip{from{opacity:0;transform:perspective(900px) rotateY(-14deg) translateX(22px)}to{opacity:1;transform:none}}.opt{min-height:54px;text-align:left;background:linear-gradient(145deg,#332544,#211a2c);border:1px solid #654d78;border-radius:13px;padding:12px;color:#f7efff;font-weight:500;box-shadow:0 7px 0 #0b0810,0 12px 18px #0005;transform:perspective(500px) rotateX(2deg)}.opt:hover{border-color:#ff85c0}.opt.good{background:#17442f;border-color:#7de5a8}.opt.bad{background:#4b2035;border-color:#ff789d}
+.maze{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:420px;margin:18px auto}.cell{aspect-ratio:1;border-radius:7px;background:#080912;border:1px solid #342c49;display:grid;place-items:center;font-size:clamp(14px,4vw,22px);box-shadow:inset 0 0 10px #000}.cell.path{background:linear-gradient(145deg,#44305c,#21172f);border-color:#a47bd0}.cell.player{background:#4d286b;box-shadow:0 0 18px #c07bff}.cell.goal{background:#5a2649;box-shadow:0 0 16px #ff72b5}
+.controls{display:grid;grid-template-columns:repeat(3,52px);justify-content:center;gap:7px;margin:12px}.controls button{padding:12px 0}.controls .empty{visibility:hidden}
+input{width:100%;background:#100b19;border:1px solid #89679c;color:white;border-radius:12px;padding:14px;font-size:18px;margin-top:10px;text-align:center;letter-spacing:5px}
+.letter{font:16px/1.9 Georgia,serif;color:#fff2f8}.letter p{margin:0 0 14px}.rose{font-size:32px;text-align:center;animation:float 3s infinite}.small{text-align:center;color:#a999b5;font-size:11px;margin-top:17px}
+@media(max-width:480px){.options{grid-template-columns:1fr}.wrap{margin:60px auto 18px}.music{top:9px}}
+.cross-list{display:grid;gap:10px;max-width:520px;margin:18px auto}.cross-row{display:grid;grid-template-columns:1fr minmax(110px,160px);gap:10px;align-items:center;background:#21182e;border:1px solid #5b456e;border-radius:12px;padding:10px}.cross-row input{margin:0;letter-spacing:2px;text-transform:uppercase;padding:10px}.puzzle-grid{display:grid;grid-template-columns:repeat(3,minmax(65px,90px));gap:7px;justify-content:center;margin:22px auto}.tile{aspect-ratio:1;border:1px solid #a77aff;border-radius:12px;background:linear-gradient(145deg,#53376c,#241932);color:#fff;font-size:24px;font-weight:800;box-shadow:0 5px 0 #100a17}.tile.empty{visibility:hidden}.tile:disabled{opacity:1}@media(max-width:420px){.cross-row{grid-template-columns:1fr}.cross-row input{width:100%}}\n</style></head>
+<body class="detective">
+<div class="particles" id="particles"></div>
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ Musiqa: yoqish</button>
+<main class="wrap">
+<div class="brand">UNKNOWN SYSTEM · CLASSIFIED ACCESS</div>
+<h1 class="hero">PROJECT: UNKNOWN</h1><div class="sub" id="subtitle">SPECIAL INVESTIGATION · LEVEL 07</div><hr>
+<section class="screen active" id="welcome"><div class="panel"><div class="bigicon">🕵️‍♂️</div><h2 class="center">Maxfiy topshiriq!</h2><p class="muted center">Gulnoza, siz maxsus agentlik tomonidan tanlandingiz. Sirli izlarni toping, labirintdan o‘ting va maxfiy xabarni qo‘lga kiriting.</p><span class="tag">TOP SECRET · CASE 2011</span><button class="primary" onclick="go('maze')">MISSIYANI BOSHLASH →</button></div></section>
+<section class="screen" id="maze"><div class="tag">MISSION 01 · THE MAZE</div><h2>Sirli yo‘lakdan chiqish yo‘lini toping</h2><p class="muted">Agentni yashirin eshikka yetaklang. Faqat ochiq yo‘laklardan yurish mumkin.</p><div class="maze" id="mazeGrid"></div><div class="controls"><span class="empty"></span><button onclick="move(0,-1)">↑</button><span class="empty"></span><button onclick="move(-1,0)">←</button><button onclick="move(0,1)">↓</button><button onclick="move(1,0)">→</button></div><p class="center muted" id="mazeStatus">Boshlash nuqtasi: 🚪 · Maqsad: 💎</p><button class="primary ghost" onclick="resetMaze()">Labirintni qayta boshlash</button></section>
+<section class="screen" id="quiz"><div class="tag" id="mission">MISSION 02 / 06</div><div class="progress"><div class="bar" id="bar"></div></div><p class="muted" id="timerText">⏳ Javob vaqti: 45 soniya</p><div class="tag" id="inventory">🔑 Inventar: 0 kalit</div><h2 id="question"></h2><p class="muted">20 ta variantdan bittasini tanlang. To‘g‘ri javob topilmaguncha keyingi bosqich ochilmaydi.</p><div class="options" id="options"></div><p class="center muted" id="feedback" aria-live="polite"></p></section>
+<section class="screen" id="evidence"><div class="bigicon">🗃️</div><h2 class="center">Dalillar xonasi</h2><p class="muted center">Uchta yashirin dalilni toping.</p><div class="options" id="clues"></div><p class="center muted" id="clueStatus">0 / 3 dalil</p><button class="primary" id="clueNext" disabled onclick="go('laser')">KEYINGI BOSQICH →</button></section>
+<section class="screen" id="laser"><div class="bigicon">🔦</div><h2 class="center">3D lazerli yo‘lak</h2><p class="muted center">Har qatorda xavfsiz yo‘lakni tanlang.</p><div id="laserOptions" class="options"></div><p class="center muted" id="laserStatus">Yo‘lak: 0 / 3</p></section>
+<section class="screen" id="crossword"><div class="bigicon">📝</div><div class="tag">MISSION 05 · CROSSWORD</div><h2 class="center">Sirli krossvord</h2><p class="muted center">Har bir savolga javob yoz. Barcha so‘zlar to‘g‘ri bo‘lsa, keyingi bosqich ochiladi.</p><div class="cross-list" id="crossList"></div><p class="center muted" id="crossStatus">0 / 4 javob</p><button class="primary" id="crossNext" disabled onclick="go('puzzle')">PAZLGA O‘TISH →</button></section>
+<section class="screen" id="puzzle"><div class="bigicon">🧩</div><div class="tag">MISSION 06 · PUZZLE</div><h2 class="center">Sirli pazlni yig‘ing</h2><p class="muted center">Kataklarni bo‘sh joyga surib, sonlarni 1 dan 8 gacha tartiblang.</p><div class="puzzle-grid" id="puzzleGrid"></div><p class="center muted" id="puzzleStatus">Pazl aralashtirildi. Omad!</p><button class="primary ghost" onclick="shufflePuzzle()">QAYTA ARALASHTIRISH</button><button class="primary" id="puzzleNext" disabled onclick="go('investigation')">YAKUNIY TERGOV →</button></section>
+<section class="screen" id="investigation"><div class="bigicon">🗂️</div><div class="tag">FINAL INVESTIGATION</div><h2 class="center">Dalillarni tekshirish</h2><p class="muted center">Barcha izlar bitta maxfiy raqamga olib keldi. Agentlik arxivida yashirilgan kodni eslang.</p><button class="primary" onclick="go('code')">ARXIVNI OCHISH</button></section>
+<section class="screen" id="album"><div class="bigicon">📸</div><h2 class="center">Xotiralar fotoalbomi</h2><p class="muted center">Birgalikdagi rasmlarni tanlab qo‘shing.</p><input type="file" id="photos" accept="image/*" multiple style="letter-spacing:0;text-align:left"><div id="photoGrid" class="options"></div><button class="primary" onclick="go('bonus')">YASHIRIN SOVG‘A →</button></section>
+<section class="screen" id="bonus"><div class="bigicon">🎁</div><h2 class="center">Yashirin sovg‘a qutisi</h2><button class="primary" id="giftButton" onclick="openGift()">🎁 SOVG‘ANI OCHISH</button><p class="center muted" id="giftMessage"></p><button class="primary" id="bonusNext" style="display:none" onclick="go('code')">YAKUNIY QULF →</button></section>
+<section class="screen" id="code"><div class="bigicon">🔐</div><h2 class="center">FINAL ACCESS</h2><p class="muted center">To‘rt xonali maxfiy kodni kiriting.</p><input id="secret" maxlength="4" inputmode="numeric" placeholder="••••"><button class="primary" onclick="checkCode()">KODNI TASDIQLASH</button><p class="center muted" id="codeMsg"></p></section>
+<section class="screen" id="letter"><div class="brand">A SPECIAL MESSAGE · ONLY FOR GULNOZA</div><div class="rose">🌹 💗 🌹</div><h2 class="center" style="font-family:Georgia,serif">Tug‘ilgan kuning muborak!</h2><div class="panel letter"><p>Gulnoza, seni tugʻilgan kuning bilan tabriklayman! Buni endigina bilgan boʻlsam ham, kech qolmadim degan umiddaman. Sen bilan gaplashgan har onim men uchun juda qadrli. Sen bilan oʻtkazgan vaqtimni haliyam qoʻmsayman.</p><p>Sen men uchun dunyodagi eng chiroyli, eng maftunkor, eng goʻzal qizsan. Mening eng yaqin insonimsan. Sen bilan bir umr baxtli boʻlishni istayman. Nasib qilsa, albatta birga boʻlamiz. Men bunga bor vujudim bilan ishonaman.</p><p>Seni boringcha sevaman. Yana bir bor tugʻilgan kuning bilan tabriklayman! ☺️💗</p><div class="rose">❤️ 💞 ❤️</div><p class="center">Doimo baxtli bo‘l! 🌷</p></div></section>
+<div class="small">PROJECT: UNKNOWN · CONFIDENTIAL</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');if(id==='quiz')renderQuestion();if(id==='letter'){document.body.className='romantic';$('subtitle').textContent='A LITTLE WORLD MADE FOR YOU';startMusic('birthday')}else if(id!=='letter'){document.body.className='detective';if(id==='welcome'||id==='maze'||id==='investigation'||id==='code')startMusic('detective')}}
+const questions=[
+{q:'Gulnozaning eng yoqtirgan rangi qaysi?',a:['Qizil','Ko‘k','Yashil','Qora','Oq','Pushti','Sariq','Binafsha','Moviy','Kulrang','Jigarrang','To‘q yashil','Olovrang','Havorang','Oltinrang','Kumushrang','Bej','Bordo','Turkuaz','Malina rang'],c:2},
+{q:'Sevgilingdan olgan eng birinchi gulning rangi qanday?',a:['Qizil','Pushti','Sariq','Oq','Binafsha','Moviy','Havorang','To‘q qizil','Och pushti','Olovrang','Shaftoli rang','Bordo','Oq-pushti','Krem rang','Siyohrang','Marjon rang','Sut rang','Ikki xil rang','Rang-barang','Esimda yo‘q'],c:3},
+{q:'Gulnoza uchun eng sevimli inson kim?',a:['Onasi','Otasi','Opasi','Akasi','Singlisi','Ukasi','Eng yaqin dugonasi','Sinfdoshi','Bolalikdagi do‘sti','Sevgilisi','Ustoz','Ammasi','Xolasi','Buvisi','Bobosi','Qo‘shnisi','Qarindoshi','Internetdagi do‘sti','O‘zi','Hech kim'],c:9},
+{q:'Qaysi narsa insonni eng ko‘p baxtli qilishi mumkin?',a:['Pul','Mashina','Qimmat telefon','Sayohat','Yangi kiyim','Shirinlik','Do‘stlar','Oila','Sevgan insonining e’tibori','Sovg‘a','Mashhurlik','Boylik','G‘alaba','Chiroyli uy','Musiqa','Dam olish','Yangi tanishuv','Yaxshi xotiralar','Samimiy suhbat','Barchasi'],c:8},
+{q:'Agar bir kunni qayta yashash imkoni bo‘lsa, nimani tanlarding?',a:['Bolalikni','Maktabning birinchi kunini','Eng baxtli kunni','Yozgi ta’tilni','Birinchi uchrashuvni','Yaqin inson bilan suhbatni','Tug‘ilgan kunni','Unutilmas sayohatni','Do‘stlar bilan kunni','Oilaviy bayramni','Birinchi sovg‘ani','Yomg‘irli kunni','Yangi yilni','Eng kulgili kunni','Sevimli inson bilan vaqtni','Birinchi muvaffaqiyatni','Tinch kunni','Orzudagi kunni','Yurakka yaqin xotirani','Hech qaysisini'],c:14},
+{q:'Senga eng yoqadigan o‘g‘il bola ismi qaysi?',a:['Aziz','Jasur','Sardor','Ibrohim','Islom','Diyor','Asad','Behruz','Miraziz','Shahzod','Amir','Muhammad','Ali','Akbar','Kamron','Samandar','Abror','Temur','Javohir','Bilol'],c:3,runaway:true}
+];
+let qi=0,answered=false,keysFound=0,questionTimer=null,questionSeconds=45,escapeCount=0,wrongLock=false;
+function renderQuestion(){
+ answered=false;escapeCount=0;let q=questions[qi];
+ $('mission').textContent=`MISSION 04 · QUESTION 0${qi+1} / 06`;
+ $('bar').style.width=((qi+1)/6*100)+'%';
+ $('question').textContent=q.q;$('feedback').textContent='';$('options').innerHTML='';
+ const screen=$('quiz');screen.classList.remove('question-enter');void screen.offsetWidth;screen.classList.add('question-enter');
+ questionSeconds=45;clearInterval(questionTimer);
+ $('timerText').textContent='⏳ Javob vaqti: 45 soniya';
+ questionTimer=setInterval(()=>{if(answered)return;questionSeconds--;if(questionSeconds<=0)questionSeconds=45;$('timerText').textContent='⏳ Javob vaqti: '+questionSeconds+' soniya'},1000);
+ q.a.forEach((v,i)=>{
+  let b=document.createElement('button');b.className='opt';b.textContent=String(i+1).padStart(2,'0')+' · '+v;
+  b.style.setProperty('--n',i);b.style.animationDelay=(i*22)+'ms';
+  b.onclick=()=>{
+   if(answered||wrongLock||b.disabled)return;
+   if(i===q.c){
+    if(q.runaway&&escapeCount<3){
+     escapeCount++;b.classList.add('escape');
+     $('feedback').textContent=['Voy, to‘g‘ri javob qochib ketdi! 😄','Yana bir marta urinib ko‘r!','Oxirgi marta qochyapti! 😈'][escapeCount-1];
+     setTimeout(()=>{
+      b.classList.remove('escape');
+      if(escapeCount===1){$('options').appendChild(b)}
+      else if(escapeCount===2){b.style.order='-1';$('options').appendChild(b)}
+      else {b.classList.add('ready');b.textContent='🔓 '+v+' — endi ushlay olasan!'}
+     },650);
+     return;
+    }
+    answered=true;clearInterval(questionTimer);keysFound++;
+    $('inventory').textContent='🔑 Inventar: '+keysFound+' kalit';
+    b.classList.add('good');$('feedback').textContent='To‘g‘ri! Dalil tasdiqlandi ✨';
+    document.querySelectorAll('#options button').forEach(x=>x.disabled=true);
+    setTimeout(()=>{qi++;if(qi<questions.length)renderQuestion();else go('evidence')},1100);
+   }else{
+    wrongLock=true;let remaining=10;
+    document.querySelectorAll('#options button').forEach(x=>x.disabled=true);
+    b.classList.add('bad');$('feedback').textContent='Noto‘g‘ri javob! 10 soniya kuting.';
+    let lock=setInterval(()=>{remaining--;$('feedback').textContent='Qayta urinishga '+remaining+' soniya qoldi.';if(remaining<=0){clearInterval(lock);wrongLock=false;document.querySelectorAll('#options button').forEach(x=>x.disabled=false);$('feedback').textContent='Endi qayta urinib ko‘rishingiz mumkin.'}},1000);
+   }
+  };
+  $('options').appendChild(b);
+ });
+}
+const map=['S....##','##...##','...#...','.#...##','...##..','##.....','......G'];let px=0,py=0;
+function drawMaze(){let g=$('mazeGrid');g.innerHTML='';map.forEach((row,y)=>[...row].forEach((ch,x)=>{let d=document.createElement('div');d.className='cell';if(ch!=='.'&&ch!=='S'&&ch!=='G')d.textContent='';if(ch==='#')d.style.background='#05050a';if(ch==='S')d.textContent='🚪';if(ch==='G')d.classList.add('goal');if(x===px&&y===py){d.classList.add('player');d.textContent='🕵️'}else if(ch==='G')d.textContent='💎';else if(ch==='.')d.classList.add('path');g.appendChild(d)}))}
+function move(dx,dy){let nx=px+dx,ny=py+dy;if(nx<0||ny<0||ny>=7||nx>=7||map[ny][nx]==='#'){$('mazeStatus').textContent='Bu yo‘l berk. Boshqa yo‘nalishni sinab ko‘ring.';return}px=nx;py=ny;drawMaze();if(map[py][px]==='G'){$('mazeStatus').textContent='Maxfiy eshik ochildi!';setTimeout(()=>go('quiz'),650)}else $('mazeStatus').textContent='Yaxshi, iz bo‘ylab davom eting.'}
+function resetMaze(){px=0;py=0;$('mazeStatus').textContent='Boshlash nuqtasi: 🚪 · Maqsad: 💎';drawMaze()}
+function checkCode(){if($('secret').value==='2011')go('letter');else $('codeMsg').textContent='Kod noto‘g‘ri. Yana urinib ko‘ring.'}
+let clueCount=0,laserProgress=0;
+function setupClues(){clueCount=0;$('clues').innerHTML='';$('clueStatus').textContent='0 / 3 dalil';$('clueNext').disabled=true;['📄 Yashirin xat parchasi','🧩 Sirli belgi','🔍 Kalit izi'].forEach(label=>{let b=document.createElement('button');b.className='opt';b.textContent=label;b.onclick=()=>{if(b.disabled)return;b.disabled=true;b.classList.add('good');b.textContent='✓ '+label;clueCount++;$('clueStatus').textContent=clueCount+' / 3 dalil';if(clueCount===3)$('clueNext').disabled=false};$('clues').appendChild(b)})}
+function setupLaser(){laserProgress=0;let sequence=[1,2,0];function draw(){let box=$('laserOptions');box.innerHTML='';['Chap','Markaz','O‘ng'].forEach((name,j)=>{let b=document.createElement('button');b.className='opt laser-card';b.textContent=['↖ ','↑ ','↗ '][j]+name+' yo‘lak';b.onclick=()=>{if(j===sequence[laserProgress]){laserProgress++;$('laserStatus').textContent='Yo‘lak: '+laserProgress+' / 3';if(laserProgress===3){$('laserStatus').textContent='Yo‘lak ochildi!';setTimeout(()=>go('crossword'),700)}else draw()}else{$('laserStatus').textContent='Lazer to‘sig‘i! Boshqa yo‘lakni tanlang.';b.classList.add('bad')}};box.appendChild(b)})}draw()}
+function openGift(){$('giftButton').disabled=true;$('giftMessage').innerHTML='✨ Qutida maxsus tilak: <b>Eng chiroyli sovg‘a — mehr va unutilmas xotiralar.</b> 💗';$('bonusNext').style.display='block'}
+$('photos').addEventListener('change',e=>{let grid=$('photoGrid');grid.innerHTML='';[...e.target.files].slice(0,12).forEach(file=>{let img=document.createElement('img');img.className='photo';img.src=URL.createObjectURL(file);grid.appendChild(img)})});
+function setupCrossword(){
+ const items=[['Gulnozaning ismi bosh harfi bilan boshlanadigan gul?','GUL'],['Birinchi gulning rangi?','OQ'],['Yashirin jumboq yoki maxfiy narsa?','SIR'],['Yaqinlik va samimiylikni ifodalovchi so‘z?','MEHR']];
+ const box=$('crossList');box.innerHTML='';$('crossNext').disabled=true;$('crossStatus').textContent='0 / 4 javob';
+ items.forEach((it,i)=>{let row=document.createElement('label');row.className='cross-row';let q=document.createElement('span');q.textContent=(i+1)+'. '+it[0];let inp=document.createElement('input');inp.maxLength=it[1].length;inp.placeholder=it[1].length+' harf';inp.autocomplete='off';inp.setAttribute('aria-label','Krossvord javobi '+(i+1));inp.oninput=()=>{inp.value=inp.value.replace(/[^a-zA-ZўқғҳЎҚҒҲ]/g,'').toUpperCase();let count=[...box.querySelectorAll('input')].filter((x,j)=>x.value===items[j][1]).length;$('crossStatus').textContent=count+' / 4 javob';$('crossNext').disabled=count!==4;inp.style.borderColor=inp.value===it[1]?'#7de5a8':''};row.append(q,inp);box.appendChild(row)});
+}
+let puzzle=[1,2,3,4,5,6,7,8,0];
+function drawPuzzle(){
+ let box=$('puzzleGrid');box.innerHTML='';
+ puzzle.forEach((n,i)=>{let b=document.createElement('button');b.className='tile'+(n===0?' empty':'');b.textContent=n||'';b.disabled=n===0;b.onclick=()=>{let z=puzzle.indexOf(0);if(Math.abs(Math.floor(i/3)-Math.floor(z/3))+Math.abs(i%3-z%3)===1){[puzzle[i],puzzle[z]]=[puzzle[z],puzzle[i]];drawPuzzle()}};box.appendChild(b)});
+ let won=puzzle.every((n,i)=>n===([1,2,3,4,5,6,7,8,0][i]));$('puzzleNext').disabled=!won;$('puzzleStatus').textContent=won?'Ajoyib! Pazl yig‘ildi. ✨':'Bo‘sh katakka qo‘shni sonni bosing.';
+}
+function shufflePuzzle(){
+ puzzle=[1,2,3,4,5,6,7,8,0];let prev=-1;
+ for(let k=0;k<90;k++){let z=puzzle.indexOf(0),opts=[];for(let i=0;i<9;i++)if(Math.abs(Math.floor(i/3)-Math.floor(z/3))+Math.abs(i%3-z%3)===1&&i!==prev)opts.push(i);let pick=opts[Math.floor(Math.random()*opts.length)];prev=z;[puzzle[z],puzzle[pick]]=[puzzle[pick],puzzle[z]]}
+ $('puzzleNext').disabled=true;drawPuzzle();
+}
+const originalGo=go;go=function(id){originalGo(id);if(id==='evidence')setupClues();if(id==='laser')setupLaser();if(id==='crossword')setupCrossword();if(id==='puzzle')shufflePuzzle();if(id==='bonus')$('giftButton').disabled=false};
+document.addEventListener('keydown',e=>{if($('maze').classList.contains('active')){let k=e.key.toLowerCase();if(k==='arrowup'||k==='w')move(0,-1);if(k==='arrowdown'||k==='s')move(0,1);if(k==='arrowleft'||k==='a')move(-1,0);if(k==='arrowright'||k==='d')move(1,0)}});
+for(let i=0;i<22;i++){let s=document.createElement('span');s.className='particle';s.textContent=['✦','·','✧','♡'][i%4];s.style.left=(Math.random()*100)+'%';s.style.animationDuration=(9+Math.random()*14)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.fontSize=(10+Math.random()*18)+'px';$('particles').appendChild(s)}
+drawMaze();
+// Original synthesized background motifs (not recordings of commercial songs).
+let ctx=null,playing=false,timer=null,kind='detective',step=0;
+const motifs={detective:[110,146.83,130.81,98,164.81,130.81,110,82.41],birthday:[261.63,261.63,293.66,261.63,349.23,329.63,261.63,261.63,293.66,261.63,392,349.23]};
+function tone(freq,dur,when,type='sine',vol=.045){let o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(vol,when+.03);g.gain.exponentialRampToValueAtTime(.001,when+dur);o.connect(g);g.connect(ctx.destination);o.start(when);o.stop(when+dur+.03)}
+function playPattern(){if(!playing)return;let seq=motifs[kind],now=ctx.currentTime;let f=seq[step%seq.length];if(kind==='detective'){tone(f,.65,now,'triangle',.035);tone(f*2,.35,now+.18,'sine',.012)}else{tone(f,.42,now,'sine',.045);tone(f*1.5,.35,now+.04,'triangle',.012)}step++;timer=setTimeout(playPattern,kind==='detective'?650:460)}
+function startMusic(which){kind=which;step=0;if(!playing)return;if(ctx&&ctx.state==='suspended')ctx.resume();clearTimeout(timer);playPattern();$('musicBtn').textContent='♫ Musiqa: o‘chirish'}
+function toggleMusic(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(!playing){playing=true;ctx.resume();$('musicBtn').textContent='♫ Musiqa: o‘chirish';startMusic(document.body.classList.contains('romantic')?'birthday':'detective')}else{playing=false;clearTimeout(timer);$('musicBtn').textContent='♫ Musiqa: yoqish'}}
+</script></body></html>
